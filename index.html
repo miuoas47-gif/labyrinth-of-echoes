@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Labyrinth of Echoes — a torchlit maze game</title>
+<meta name="description" content="Escape procedurally generated labyrinths by torchlight: find the golden keys, unlock the bronze doors, gather echo-gems and outrun the Minotaur.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <header id="masthead">
+    <h1>🏺 Labyrinth of Echoes</h1>
+    <p class="tag">Torchlight, golden keys &amp; one very patient Minotaur.</p>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="stat"><span class="k">Level</span><span class="v" id="h-level">–</span></div>
+    <div class="stat"><span class="k">Score</span><span class="v" id="h-score">0</span></div>
+    <div class="stat"><span class="k">Keys</span><span class="v" id="h-keys">🗝️ 0/0</span></div>
+    <div class="stat"><span class="k">Gems</span><span class="v" id="h-gems">◆ 0</span></div>
+    <div class="stat"><span class="k">Time</span><span class="v" id="h-time">–</span></div>
+    <div class="stat"><span class="k">Lives</span><span class="v" id="h-lives">♥♥♥</span></div>
+    <div class="stat wide"><span class="k">Echo pulse</span>
+      <span class="bar"><span id="h-pulse"></span></span>
+    </div>
+  </section>
+
+  <div id="stage">
+    <canvas id="game" width="760" height="760" aria-label="Maze game canvas"></canvas>
+
+    <div id="overlay">
+      <div id="panel">
+        <h2 id="ov-title">Labyrinth of Echoes</h2>
+        <p id="ov-text"></p>
+        <div id="ov-extra"></div>
+        <div class="row" id="difficulty-row">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="wanderer">🌿 Wanderer — gentle Minotaur, wide torch</option>
+            <option value="hero" selected>⚔️ Hero — the intended hunt</option>
+            <option value="legend">🔥 Legend — fast Minotaur, dim torch, less time</option>
+          </select>
+        </div>
+        <div class="row buttons">
+          <button id="btn-main" type="button">▶ Enter the labyrinth</button>
+          <button id="btn-secondary" type="button" hidden></button>
+        </div>
+        <p class="hint" id="ov-hint">WASD / arrow keys move · <b>Space</b> echo pulse · <b>M</b> minimap · <b>P</b> pause · swipe or use the pad on touch screens</p>
+      </div>
+    </div>
+
+    <div id="toast" hidden></div>
+  </div>
+
+  <section id="controls">
+    <div class="ctl-group">
+      <button id="btn-pause" type="button" title="Pause (P)">⏸ Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">↻ Restart</button>
+      <button id="btn-map" type="button" title="Toggle minimap (M)">🗺 Minimap</button>
+      <button id="btn-pulse" type="button" title="Echo pulse (Space)">◎ Pulse</button>
+      <button id="btn-mute" type="button" title="Mute (N)">🔊 Sound</button>
+    </div>
+    <div id="pad" aria-label="On-screen movement pad">
+      <span></span><button data-dir="up" type="button" aria-label="Move up">▲</button><span></span>
+      <button data-dir="left" type="button" aria-label="Move left">◀</button>
+      <button data-dir="down" type="button" aria-label="Move down">▼</button>
+      <button data-dir="right" type="button" aria-label="Move right">▶</button>
+    </div>
+  </section>
+
+  <section id="howto">
+    <h2>How to play</h2>
+    <ol>
+      <li><b>Find every golden key 🗝️.</b> Each key opens one bronze door barring the way to the glowing exit portal.</li>
+      <li><b>Stay in the light.</b> Your torch reveals only the corridors around you. Press <b>M</b> for a minimap of everywhere you have explored.</li>
+      <li><b>Listen for echoes.</b> Press <b>Space</b> to send out an echo pulse: it briefly rings the nearest key, the exit — and the Minotaur. It recharges over time.</li>
+      <li><b>Outrun the Minotaur 🐂.</b> It knows the maze and hunts by the shortest path. If it catches you, you lose a life and wake at the entrance. Three lives per run.</li>
+      <li><b>Beat the clock.</b> Reach the portal before time runs out. Echo-gems ◆ and leftover seconds add to your score; each level is larger, darker and hungrier than the last.</li>
+    </ol>
+    <p class="seedline">Every labyrinth is generated from a seed — the same seed always builds the same maze. Add <code>?seed=1234&amp;level=3</code> to the address to replay or share a particular labyrinth.</p>
+  </section>
+
+  <footer>Built as a single-page canvas game — no dependencies, works offline. Open <code>index.html</code> or run <code>node main.ts</code>.</footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
